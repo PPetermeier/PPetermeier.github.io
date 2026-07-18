@@ -41,8 +41,9 @@ const getLinkClasses = (href: string) => {
         <a
           href="/uploads/CV_for_Website.pdf"
           target="_blank"
+          rel="noopener noreferrer"
           class="flex items-center gap-2 py-2 px-3 rounded-md text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-colors font-medium"
-          aria-label="Download CV"
+          aria-label="Open CV (PDF)"
         >
           <Icon name="mdi:file-document" size={20} />
           CV
@@ -76,20 +77,21 @@ const getLinkClasses = (href: string) => {
     <!-- Mobile Navigation -->
     <div id="mobile-menu" class="md:hidden hidden pb-4">
       <div class="flex flex-col space-y-2">
-        <a
-          href="/uploads/CV_for_Website.pdf"
-          target="_blank"
-          class="flex items-center gap-2 py-2 px-3 rounded-md text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-colors font-medium"
-          aria-label="Download CV"
-        >
-          <Icon name="mdi:file-document" size={20} />
-          CV
-        </a>
         {navItems.map((item) => (
           <a href={item.href} class={getLinkClasses(item.href)}>
             {item.label}
           </a>
         ))}
+        <a
+          href="/uploads/CV_for_Website.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 py-2 px-3 rounded-md text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-colors font-medium"
+          aria-label="Open CV (PDF)"
+        >
+          <Icon name="mdi:file-document" size={20} />
+          CV
+        </a>
 
         <!-- Mobile Social Icons -->
         <div class="flex space-x-2 pt-2">

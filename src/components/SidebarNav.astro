@@ -1,0 +1,58 @@
+---
+/**
+ * Sticky "Jump to" sidebar with scroll-spy highlighting.
+ * Shared by the skills and projects pages.
+ */
+import Animate from './Animate.astro';
+
+interface Props {
+  items: { href: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<aside class="lg:sticky lg:top-24 h-fit">
+  <Animate type="fade-in">
+    <nav class="bg-white rounded-lg shadow-xs p-6 space-y-2" aria-label="Page sections">
+      <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-4">
+        Jump to
+      </h2>
+      {items.map((item) => (
+        <a href={item.href} class="block py-2 px-3 text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-md transition-colors">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </Animate>
+</aside>
+
+<script>
+  // Active section highlighting in sidebar
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('aside nav a');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.remove('bg-primary-100', 'text-primary-700', 'font-semibold');
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('bg-primary-100', 'text-primary-700', 'font-semibold');
+              }
+            });
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '-120px 0px -40% 0px'
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  });
+</script>

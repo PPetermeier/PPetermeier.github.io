@@ -25,7 +25,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Marks <html> as JS-capable before first paint, so animation
+         initial states (js: variant) never hide content for no-JS users -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     
     <!-- SEO -->
@@ -54,7 +57,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         "@type": "Person",
         "name": "Philipp Petermeier",
         "url": "https://www.infornomics.de",
-        "image": "https://www.infornomics.de/media/icon.png",
+        "image": "https://www.infornomics.de/media/og-image.png",
         "sameAs": [
           "https://github.com/PPetermeier",
           "https://x.com/infornomics",
@@ -87,8 +90,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <img src="/geometric-bg-complete.svg" alt="" />
     </div>
 
-    <!-- Page content -->
-    <div class="relative z-10">
+    <!-- Page content (flex column so the footer sticks to the bottom
+         of tall viewports) -->
+    <div class="relative z-10 min-h-screen flex flex-col">
       <slot />
     </div>
   </body>

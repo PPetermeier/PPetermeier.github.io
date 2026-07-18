@@ -7,91 +7,150 @@ import { Icon } from 'astro-icon/components';
 import { profile } from '../data/profile';
 
 const title = "Philipp Petermeier";
-const description = "Personal website of Philipp Petermeier, Research Associate at Fraunhofer IEE. Explore my work in Deep Reinforcement Learning, Energy Systems, and Data Science. Currently seeking opportunities to collaborate with innovative teams on important challenges.";
+const description = "Personal website of Philipp Petermeier, Software Engineer and Full Stack Developer in Berlin. Projects and writing on machine learning, complex systems, economics, and AI safety.";
+
+const current = [
+  {
+    icon: "mdi:scale-balance",
+    title: "Economic Decision-Making Under Deep Uncertainty About AI's Trajectory",
+    meta: "SAIGE (Safe AI Germany) Research Mentorship",
+    text: "Building a tractable model of plausible AI futures and how Knightian uncertainty about them shapes the decisions of investors and policymakers.",
+    href: "/projects#research",
+    linkLabel: "Details"
+  },
+  {
+    icon: "mdi:presentation",
+    title: "Feedback Loops All the Way Down",
+    meta: "Talk · AI Safety Community Berlin · March 2026",
+    text: "The economics of AI safety: how monetary flows, market incentives, and feedback mechanisms shape the deployment and governance of AI systems.",
+    href: "/projects#talks",
+    linkLabel: "Slides & details"
+  },
+  {
+    icon: "mdi:book-open-page-variant-outline",
+    title: "Reviewing \"Time and the Generations\"",
+    meta: "Writing · Substack · ongoing",
+    text: "An in-depth, running review of Partha Dasgupta's lecture on sustainable development and intergenerational equity — and a window into my thinking.",
+    href: "https://infornomics.substack.com/p/reading-partha-dasgupta-time-and",
+    linkLabel: "Read on Substack"
+  }
+];
 ---
 
 <BaseLayout title={title} description={description}>
   <Navigation />
 
-  <!-- Main Content -->
-  <main class="min-h-screen">
-    <div class="container-custom py-8 md:py-12">
+  <main>
+    <!-- Hero: identity set directly on the geometric canvas -->
+    <header class="container-custom pt-12 md:pt-20 pb-10 md:pb-14">
+      <div class="grid lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-center">
+        <Animate type="fade-up" delay={50}>
+          <h1 class="text-5xl md:text-6xl font-bold">
+            {profile.name}
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-700 mt-4">
+            {profile.role} · Berlin
+          </p>
+          <p class="text-lg text-gray-700 leading-relaxed mt-6 max-w-xl">
+            Hey, nice of you to drop by. Right now my main focus is finding a great team of
+            wonderful, smart people to work with on something important —
+            maybe you, or someone you know?
+          </p>
 
-      <!-- Hero Content Card -->
-      <Animate type="fade-up" delay={100}>
-        <div class="bg-white rounded-lg shadow-xs p-8 md:p-12 border border-gray-100">
-          <div class="grid lg:grid-cols-2 gap-12 items-center">
-
-            <!-- Content -->
-            <div class="space-y-6">
-              <div>
-                <h2 class="text-3xl font-semibold mb-4">About</h2>
-                <div class="text-lg text-gray-700 leading-relaxed space-y-4">
-
-<p>
-I'm a <strong>Software Engineer and Full Stack Developer</strong>, fascinated by systems of all kinds: biological, social, technological. How they work, why they fail, how they solve information flow and how we might design better ones.
-</p>
-
-<p>
-Professionally, that means building software and working with data, mostly around machine learning and complex system modeling - business or elsewhere. The Skills section has a more detailed overview if you are interested in potential collaborations.
-</p>
-<p>
-The rest of this place collects my interests and outputs.
-A lot is me talking to myself, trying to understand things better by writing them down. <br />
-</p>
-<p>
-I'd say the main themes are philosophy and ethics, social theory and management of complexity. <br />
-</p>
-<p>
-Currently, I'm living in Berlin and working on a "Economic decision-making under deep uncertainty of AIs future trajectory", a project of the incubator by Safe AI Germany.
-</p>
-                </div>
-              </div>
-
-              <!-- CTA Buttons -->
-              <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                <a
-                  href="mailto:p.petermeier@posteo.de"
-                  class="btn btn-primary-inverse"
-                >
-                  Get In Touch
-                </a>
-                <a
-                  href="/uploads/CV_for_Website.pdf"
-                  class="btn btn-outline group relative overflow-hidden"
-                  download
-                  target="_blank"
-                >
-                  <span class="relative z-10 flex items-center gap-2">
-                    <Icon name="mdi:file-download" size={20} />
-                    Download CV
-                  </span>
-                  <div
-                    class="absolute inset-0 opacity-0 group-hover:opacity-100 animate-shimmer bg-gradient-to-r from-transparent via-white/30 to-transparent transition-opacity"
-                    style="background-size: 200% 100%;"
-                  ></div>
-                </a>
-              </div>
-            </div>
-
-            <!-- Profile Image -->
-            <div class="flex justify-center lg:justify-end">
-              <Animate type="scale-in" delay={200}>
-                <div class="relative">
-                  <div class="w-56 h-56 md:w-64 md:h-64 rounded-full bg-gradient-to-br from-primary-400 via-primary-600 to-orange-500 p-1 hover:scale-105 transition-transform duration-300">
-                    <img
-                      src={profile.avatar}
-                      alt={profile.name}
-                      class="w-full h-full rounded-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </Animate>
-            </div>
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-8">
+            <a
+              href="mailto:p.petermeier@posteo.de"
+              class="btn btn-primary"
+            >
+              Get In Touch
+            </a>
+            <a
+              href="/uploads/CV_for_Website.pdf"
+              class="btn btn-outline group relative overflow-hidden bg-white/60"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="relative z-10 flex items-center gap-2">
+                <Icon name="mdi:file-download" size={20} />
+                Download CV
+              </span>
+              <div
+                class="absolute inset-0 opacity-0 group-hover:opacity-100 animate-shimmer bg-gradient-to-r from-transparent via-white/30 to-transparent transition-opacity"
+                style="background-size: 200% 100%;"
+              ></div>
+            </a>
           </div>
+        </Animate>
+
+        <!-- Profile Image -->
+        <div class="flex justify-center lg:justify-end">
+          <Animate type="scale-in" delay={200}>
+            <div class="w-56 h-56 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-primary-300 via-primary-500 to-primary-700 p-1 hover:scale-105 transition-transform duration-300 shadow-lg">
+              <img
+                src={profile.avatar}
+                alt={profile.name}
+                class="w-full h-full rounded-full object-cover object-top"
+              />
+            </div>
+          </Animate>
+        </div>
+      </div>
+    </header>
+
+    <!-- About -->
+    <div class="container-custom pb-8 md:pb-12">
+      <Animate type="fade-up" delay={100}>
+        <section class="bg-white rounded-lg shadow-xs p-8 md:p-12 border border-gray-100">
+          <h2 class="text-3xl font-semibold mb-6">About</h2>
+          <div class="text-lg text-gray-700 leading-relaxed space-y-4 max-w-3xl">
+            <p>
+              I'm a <strong>Software Engineer and Full Stack Developer</strong>, fascinated by systems of all kinds: biological, social, technological. How they work, why they fail, how they solve information flow and how we might design better ones.
+            </p>
+            <p>
+              Professionally, that means building software and working with data, mostly around machine learning and complex system modeling — business or elsewhere. The <a href="/skills">Skills section</a> has a more detailed overview if you are interested in potential collaborations.
+            </p>
+            <p>
+              The rest of this place collects my interests and outputs.
+              A lot is me talking to myself, trying to understand things better by writing them down.
+            </p>
+            <p>
+              I'd say the main themes are philosophy and ethics, social theory and management of complexity.
+            </p>
+          </div>
+        </section>
+      </Animate>
+    </div>
+
+    <!-- Currently -->
+    <div class="container-custom pb-12 md:pb-16">
+      <Animate type="fade-up" delay={150}>
+        <h2 class="text-3xl font-semibold mb-6">Currently</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          {current.map((item) => {
+            const external = item.href.startsWith('http');
+            return (
+              <a
+                href={item.href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                class="group bg-white rounded-lg shadow-xs p-6 border border-gray-100 hover:border-primary-300 hover:shadow-md transition-all flex flex-col"
+              >
+                <div class="text-primary-600 mb-4">
+                  <Icon name={item.icon} size={36} />
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-1 leading-snug">{item.title}</h3>
+                <p class="text-sm text-primary-700 font-medium mb-3">{item.meta}</p>
+                <p class="text-sm text-gray-600 leading-relaxed flex-grow">{item.text}</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-600 group-hover:text-primary-800 transition-colors">
+                  {item.linkLabel}
+                  <Icon name="mdi:arrow-right" size={16} class="group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </a>
+            );
+          })}
         </div>
       </Animate>
-
     </div>
   </main>
 
