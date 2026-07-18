@@ -21,6 +21,20 @@
   --color-primary-800: #6f3820;
   --color-primary-900: #5b2f1e;
 
+  /* Secondary moss/olive scale — shares yellow undertones with the ochre
+     canvas, matched in chroma & value to the rust scale. One semantic job:
+     status and growth (availability badge, Interests & Ambitions). ~10% usage. */
+  --color-secondary-50: #f6f6ef;
+  --color-secondary-100: #ebebd9;
+  --color-secondary-200: #d6d8b4;
+  --color-secondary-300: #bcc188;
+  --color-secondary-400: #a1a764;
+  --color-secondary-500: #868c4b;
+  --color-secondary-600: #6a7040;
+  --color-secondary-700: #565a34;
+  --color-secondary-800: #464829;
+  --color-secondary-900: #3b3c25;
+
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
 

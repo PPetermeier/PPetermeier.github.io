@@ -295,9 +295,11 @@ const toBlocks = (text: string): Block[] => {
               <div class="bg-white rounded-lg shadow-xs p-8">
                 <h2 class="text-3xl font-bold text-gray-900 mb-8">Interests & Ambitions</h2>
 
+                <!-- Moss/olive (secondary) marks growth & future-facing interests,
+                     while rust (primary) marks current capabilities -->
                 <div class="flex flex-wrap gap-3">
                   {profile.interests.map((interest) => (
-                    <div class="px-4 py-2 bg-primary-50 text-primary-700 rounded-full border border-primary-200 hover:bg-primary-100 hover:border-primary-300 transition-colors font-medium">
+                    <div class="px-4 py-2 bg-secondary-50 text-secondary-700 rounded-full border border-secondary-200 hover:bg-secondary-100 hover:border-secondary-300 transition-colors font-medium">
                       {interest}
                     </div>
                   ))}
