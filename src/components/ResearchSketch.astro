@@ -1,0 +1,25 @@
+---
+interface Props { kind: 'costs' | 'decisions'; }
+const { kind } = Astro.props;
+const steps = kind === 'costs'
+  ? ['Historical prices & specifications', 'Cost & performance trends', 'Implications for AI']
+  : ['Beliefs about AI & personal values', 'Compare options across possible futures', 'Career decisions'];
+---
+<figure class="research-sketch">
+  <figcaption>{kind === 'costs' ? 'Project approach' : 'Decision framework'}</figcaption>
+  <ol>
+    {steps.map((step, index) => <li><span>{step}</span>{index < steps.length - 1 && <span class="connector" aria-hidden="true">→</span>}</li>)}
+  </ol>
+</figure>
+<style>
+  .research-sketch { margin-block: 1.5rem; padding-block: 1rem; border-block: 1px solid var(--color-gray-200); }
+  figcaption { font-size: .75rem; color: var(--color-gray-600); margin-bottom: .85rem; }
+  ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; list-style: none; padding: 0; }
+  li { position: relative; display: flex; align-items: center; justify-content: center; padding: .75rem .4rem; border: 1px solid var(--color-gray-200); background: var(--color-background); font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--color-gray-800); }
+  .connector { position: absolute; right: -1.1rem; top: 50%; transform: translateY(-50%); color: #805818; }
+  @media (max-width: 420px) {
+    ol { grid-template-columns: 1fr; gap: 1.25rem; }
+    li { padding: .5rem .75rem; }
+    .connector { top: auto; bottom: -1.3rem; left: 50%; right: auto; transform: translateX(-50%) rotate(90deg); }
+  }
+</style>
