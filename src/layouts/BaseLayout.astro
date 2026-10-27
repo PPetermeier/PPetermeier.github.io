@@ -34,7 +34,7 @@ const personID = new URL('#person', siteURL).href;
 const websiteID = new URL('#website', siteURL).href;
 const pageID = new URL('#webpage', canonicalURL).href;
 const breadcrumbID = new URL('#breadcrumbs', canonicalURL).href;
-const imageAlt = `${profile.name} — software engineering, machine learning and complex systems`;
+const imageAlt = `${profile.name} — ${profile.headline}. ${profile.location}. Infornomics.de.`;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -130,8 +130,9 @@ const structuredDataJSON = JSON.stringify(structuredData).replace(/</g, '\\u003c
   </head>
 
   <body class="relative bg-background min-h-screen">
-    <!-- Unified geometric background for entire page -->
-    <div class="geometric-background">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <!-- A quiet geometric accent behind the opening of each page. -->
+    <div class="geometric-background" aria-hidden="true">
       <img src="/geometric-bg-complete.svg" alt="" />
     </div>
 

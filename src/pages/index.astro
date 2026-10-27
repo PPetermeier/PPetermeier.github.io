@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
-import Animate from '../components/Animate.astro';
 import Footer from '../components/Footer.astro';
 import { Icon } from 'astro-icon/components';
 import { profile } from '../data/profile';
@@ -13,124 +12,147 @@ const description = `${profile.name}. ${profile.bio}`;
 
 <BaseLayout title={title} description={description} pageType="ProfilePage">
   <Navigation />
+  <main id="main-content" tabindex="-1">
+    <header class="container-custom home-intro">
+      <div class="intro-copy">
+        <p class="eyebrow mb-4">{profile.headline}</p>
+        <h1 class="intro-name">{profile.name}</h1>
+        <p class="text-sm text-gray-600 mt-4">{profile.location}</p>
+        <p class="text-lg md:text-xl leading-relaxed max-w-2xl mt-5">
+          I’m a research software engineer and full stack developer. I build software,
+          work with data, and research AI’s economic implications—from decisions under
+          uncertainty to technological progress.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="/skills/" class="btn btn-outline">Skills &amp; experience</a>
+          <a href="/projects/" class="btn btn-outline">Research &amp; projects</a>
+        </div>
+      </div>
+      <img
+        src={profile.avatar}
+        alt={profile.name}
+        width="240"
+        height="240"
+        fetchpriority="high"
+        class="intro-portrait"
+      />
+    </header>
 
-  <!-- Main Content -->
-  <main class="min-h-screen">
-    <div class="container-custom py-8 md:py-12">
+    <section aria-labelledby="recent-research-heading" class="container-custom pb-12 md:pb-16">
+      <div class="section-heading">
+        <h2 id="recent-research-heading">Current &amp; recent research</h2>
+        <p>Understanding AI’s economic implications.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5 md:gap-6">
+        <article class="surface research-card">
+          <div class="flex flex-wrap items-center gap-3 mb-5">
+            <span class="status-label">{sparProject.status}</span>
+            <p class="text-sm text-gray-600">{sparProject.programme} · {sparProject.period}</p>
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">{sparProject.title}</h3>
+          <p class="flex-grow mb-6">{sparProject.summary}</p>
+          <div class="flex flex-wrap gap-3">
+            <a href={sparProject.path} class="btn btn-outline">About the SPAR project <Icon name="mdi:arrow-right" size={18} /></a>
+          </div>
+        </article>
+        <article class="surface research-card">
+          <div class="flex flex-wrap items-center gap-3 mb-5">
+            <span class="status-label status-completed">{saigeProject.status}</span>
+            <p class="text-sm text-gray-600">{saigeProject.programme} · {saigeProject.period}</p>
+          </div>
+          <h3 class="text-2xl font-semibold mb-4">{saigeProject.title}</h3>
+          <p class="flex-grow mb-6">{saigeProject.summary}</p>
+          <div class="flex flex-wrap gap-3">
+            <a href={saigeProject.path} class="btn btn-outline">About the project <Icon name="mdi:arrow-right" size={18} /></a>
+            <a href={saigeProject.report.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read project report</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <!-- Hero Content Card -->
-      <Animate type="fade-up" delay={100}>
-        <div class="bg-white rounded-lg shadow-xs p-8 md:p-12 border border-gray-100">
-          <div class="grid lg:grid-cols-2 gap-12 items-center">
-
-            <!-- Content -->
-            <div class="space-y-6">
-              <div>
-                <p class="text-sm font-medium text-primary-600 mb-3">{profile.headline}</p>
-                <h1 class="text-3xl md:text-4xl font-semibold mb-6">{profile.name}</h1>
-                <h2 class="sr-only">About</h2>
-                <div class="text-lg text-gray-700 leading-relaxed space-y-4">
-
-<p>
-I'm a <strong>{profile.role}</strong>, fascinated by systems of all kinds: biological, social, technological. How they work, why they fail, how they solve information flow and how we might design better ones.
-</p>
-
-<p>
-Professionally, that means building software and working with data, mostly around machine learning and complex system modeling - business or elsewhere. The Skills section has a more detailed overview if you are interested in potential collaborations.
-</p>
-<p>
-The rest of this place collects my interests and outputs.
-I publish my writing as {profile.alternateName}.
-A lot is me talking to myself, trying to understand things better by writing them down. <br />
-</p>
-<p>
-I'd say the main themes are philosophy and ethics, social theory and management of complexity. <br />
-</p>
-<p>
-I'm based in Berlin, where I also research AI's economic implications: how we make decisions under uncertainty and how technological progress shapes the futures we face.
-</p>
-                </div>
-              </div>
-
-              <!-- CTA Buttons -->
-              <div class="flex flex-wrap gap-4 pt-4">
-                <a href="/skills/" class="btn btn-outline">Skills &amp; experience</a>
-                <a href="/projects/" class="btn btn-outline">Research &amp; projects</a>
-                <a
-                  href="mailto:p.petermeier@posteo.de"
-                  class="btn btn-outline"
-                >
-                  Get In Touch
-                </a>
-                <a
-                  href="/uploads/CV_for_Website.pdf"
-                  class="btn btn-outline group relative overflow-hidden"
-                  download
-                  target="_blank"
-                >
-                  <span class="relative z-10 flex items-center gap-2">
-                    <Icon name="mdi:file-download" size={20} />
-                    Download CV
-                  </span>
-                  <div
-                    class="absolute inset-0 opacity-0 group-hover:opacity-100 animate-shimmer bg-gradient-to-r from-transparent via-white/30 to-transparent transition-opacity"
-                    style="background-size: 200% 100%;"
-                  ></div>
-                </a>
-              </div>
-            </div>
-
-            <!-- Profile Image -->
-            <div class="flex justify-center lg:justify-end">
-              <Animate type="scale-in" delay={200}>
-                <div class="relative">
-                  <div class="w-56 h-56 md:w-64 md:h-64 rounded-full bg-gradient-to-br from-primary-400 via-primary-600 to-orange-500 p-1 hover:scale-105 transition-transform duration-300">
-                    <img
-                      src={profile.avatar}
-                      alt={profile.name}
-                      class="w-full h-full rounded-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </Animate>
-            </div>
+    <section aria-labelledby="about-heading" class="container-custom pb-12 md:pb-16">
+      <div class="about-grid border-t border-gray-200 pt-10 md:pt-12">
+        <div>
+          <p class="eyebrow mb-3">A little context</p>
+          <h2 id="about-heading">About</h2>
+        </div>
+        <div class="space-y-5 text-lg max-w-3xl">
+          <p>
+            I’m fascinated by systems of all kinds: biological, social, technological.
+            How they work, why they fail, how information flows through them, and how
+            we might design better ones.
+          </p>
+          <p>
+            Professionally, that means building software and working with data, mostly
+            around machine learning and complex system modeling. The rest of this place
+            collects my interests and outputs.
+          </p>
+          <p>
+            I publish my writing as {profile.alternateName}. A lot is me talking to myself,
+            trying to understand things better by writing them down—often about philosophy
+            and ethics, social theory, and the management of complexity.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/projects/#writings" class="btn btn-outline">Browse writings</a>
+            <a href="/projects/#talks" class="btn btn-outline">Talks &amp; presentations</a>
           </div>
         </div>
-      </Animate>
+      </div>
+    </section>
 
-      <section aria-labelledby="recent-research-heading" class="mt-8 md:mt-12">
-        <Animate type="fade-up">
-          <div class="bg-white rounded-lg shadow-xs p-8 md:p-12 border border-gray-100">
-            <h2 id="recent-research-heading" class="text-3xl font-semibold mb-8">Current &amp; recent research</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-              <article class="min-w-0 flex flex-col">
-                <p class="text-sm font-medium text-primary-600 mb-3">{sparProject.period} · {sparProject.status}</p>
-                <h3 class="text-xl font-semibold mb-4">
-                  Current — {sparProject.programme}
-                </h3>
-                <p class="mb-5 flex-grow">{sparProject.summary}</p>
-                <div class="flex flex-wrap gap-4">
-                  <a href={sparProject.path} class="btn btn-outline">About the SPAR project</a>
-                </div>
-              </article>
-              <article class="min-w-0 flex flex-col border-t border-gray-200 pt-8 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-                <p class="text-sm font-medium text-primary-600 mb-3">{saigeProject.period} · {saigeProject.status}</p>
-                <h3 class="text-xl font-semibold mb-4">
-                  {saigeProject.status} — {saigeProject.programme}
-                </h3>
-                <p class="mb-5 flex-grow">{saigeProject.summary}</p>
-                <div class="flex flex-wrap gap-4">
-                  <a href={saigeProject.report.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read project report</a>
-                  <a href={saigeProject.path} class="btn btn-outline">About the project</a>
-                </div>
-              </article>
-            </div>
-          </div>
-        </Animate>
-      </section>
-
-    </div>
+    <section aria-labelledby="contact-heading" class="container-custom pb-12 md:pb-16">
+      <div class="surface contact-panel">
+        <div>
+          <h2 id="contact-heading" class="text-2xl mb-3">Let’s work together</h2>
+          <p class="max-w-xl">Interested in building software, collaborating on research, or comparing notes on AI and economics? I’d be happy to hear from you.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="mailto:p.petermeier@posteo.de" class="btn btn-outline">Get in touch</a>
+          <a href="/uploads/CV_for_Website.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer" download>
+            <Icon name="mdi:file-download" size={18} /> Download CV
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
-
   <Footer />
 </BaseLayout>
+
+<style>
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 4rem;
+  }
+  .intro-name { font-size: clamp(2.75rem, 5vw, 4rem); font-weight: 600; letter-spacing: -0.035em; }
+  .intro-portrait {
+    width: 15rem;
+    height: 15rem;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 5px solid var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-primary-200), 0 12px 32px #30372912;
+  }
+  .research-card { display: flex; flex-direction: column; min-width: 0; padding: 2rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+  .contact-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding: 2rem; }
+  @media (max-width: 767px) {
+    .home-intro { gap: 1.5rem; padding-block: 2.5rem; align-items: start; }
+    .intro-copy { display: contents; }
+    .intro-copy > :not(h1) { grid-column: 1 / -1; margin: 0; }
+    .intro-copy > .eyebrow { grid-row: 1; }
+    .intro-name { grid-row: 2; font-size: clamp(2.25rem, 7vw, 3.25rem); }
+    .intro-portrait { grid-row: 2; grid-column: 2; width: 5rem; height: 5rem; border-width: 3px; align-self: center; }
+    .intro-copy > p.text-sm { margin-top: -0.75rem; }
+    .research-card, .contact-panel { padding: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  @media (max-width: 359px) {
+    .home-intro { column-gap: 0.75rem; }
+    .intro-portrait { width: 4rem; height: 4rem; }
+    .intro-name { font-size: 2rem; }
+  }
+</style>

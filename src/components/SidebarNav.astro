@@ -1,58 +1,53 @@
 ---
-/**
- * Sticky "Jump to" sidebar with scroll-spy highlighting.
- * Shared by the skills and projects pages.
- */
-import Animate from './Animate.astro';
-
 interface Props {
   items: { href: string; label: string }[];
 }
-
 const { items } = Astro.props;
 ---
 
-<aside class="lg:sticky lg:top-24 h-fit">
-  <Animate type="fade-in">
-    <nav class="bg-white rounded-lg shadow-xs p-6 space-y-2" aria-label="Page sections">
-      <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-4">
-        Jump to
-      </h2>
+<aside class="lg:sticky lg:top-24 h-fit min-w-0">
+  <nav class="section-nav surface p-4 lg:p-5" aria-label="Page sections" data-section-nav>
+    <p class="eyebrow mb-3">On this page</p>
+    <div class="flex flex-wrap lg:flex-col gap-1">
       {items.map((item) => (
-        <a href={item.href} class="block py-2 px-3 text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-md transition-colors">
+        <a href={item.href} class="rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700">
           {item.label}
         </a>
       ))}
-    </nav>
-  </Animate>
+    </div>
+  </nav>
 </aside>
 
+<style>
+  a[aria-current="location"] { background: var(--color-primary-100); color: var(--color-primary-800); font-weight: 600; }
+</style>
+
 <script>
-  // Active section highlighting in sidebar
-  document.addEventListener('DOMContentLoaded', () => {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('aside nav a');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach((link) => {
-              link.classList.remove('bg-primary-100', 'text-primary-700', 'font-semibold');
-              if (link.getAttribute('href') === `#${id}`) {
-                link.classList.add('bg-primary-100', 'text-primary-700', 'font-semibold');
-              }
-            });
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '-120px 0px -40% 0px'
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-  });
+  const nav = document.querySelector('[data-section-nav]');
+  const links = [...(nav?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  let scheduled = false;
+  const update = () => {
+    const offset = (document.querySelector('[aria-label="Main navigation"]')?.getBoundingClientRect().bottom ?? 76) + 32;
+    let active = 0;
+    sections.forEach((section, index) => {
+      if (!section) return;
+      // Match each anchor's landing position below the sticky navigation.
+      const threshold = Math.max(offset, parseFloat(getComputedStyle(section).scrollMarginTop) + 2);
+      if (section.getBoundingClientRect().top <= threshold) active = index;
+    });
+    // Short final sections cannot always scroll all the way to the top.
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active = links.length - 1;
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    scheduled = false;
+  };
+  const scheduleUpdate = () => {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+  };
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  update();
 </script>

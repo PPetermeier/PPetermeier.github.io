@@ -1,16 +1,13 @@
 ---
+import { profile } from '../data/profile';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="mt-auto bg-gray-100 text-gray-900 border-t border-gray-200">
-  <div class="container-custom py-8">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-2 text-sm text-gray-600">
-      <p>
-        © {currentYear} Philipp Petermeier • MIT License • No tracking
-      </p>
-      <p>
-        Built with <span class="text-primary-600 font-medium">Astro</span> • Styled with <span class="text-primary-600 font-medium">Tailwind CSS</span> • Last updated October 2026
-      </p>
+<footer class="mt-auto border-t border-gray-200">
+  <div class="container-custom py-6">
+    <div class="flex flex-col sm:flex-row justify-between gap-3 text-xs text-gray-600">
+      <p>© {currentYear} {profile.name} · MIT License · No tracking</p>
+      <p>Last updated <time datetime="2026-10-27">27 October 2026</time></p>
     </div>
   </div>
 </footer>
