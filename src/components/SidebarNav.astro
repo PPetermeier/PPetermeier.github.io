@@ -7,10 +7,10 @@ const { items } = Astro.props;
 
 <aside class="lg:sticky lg:top-24 h-fit min-w-0">
   <nav class="section-nav surface p-4 lg:p-5" aria-label="Page sections" data-section-nav>
-    <p class="eyebrow mb-3">On this page</p>
+    <p class="eyebrow mb-3">Contents</p>
     <div class="flex flex-wrap lg:flex-col gap-1">
       {items.map((item) => (
-        <a href={item.href} class="rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700">
+        <a href={item.href} class="rounded-sm px-3 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700">
           {item.label}
         </a>
       ))}
@@ -19,6 +19,8 @@ const { items } = Astro.props;
 </aside>
 
 <style>
+  .section-nav { border-top: 3px solid var(--color-gold); }
+  .section-nav > p { color: #805818; }
   a[aria-current="location"] { background: var(--color-primary-100); color: var(--color-primary-800); font-weight: 600; }
 </style>
 

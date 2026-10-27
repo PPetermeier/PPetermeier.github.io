@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import AtlasMasthead from '../components/AtlasMasthead.astro';
 import { profile } from '../data/profile';
 import type { ResearchProject } from '../data/research';
 
@@ -23,8 +24,7 @@ const breadcrumbs = [
 >
   <Navigation />
   <main id="main-content" tabindex="-1">
-    <header class="page-header">
-      <div class="container-custom py-8 md:py-12">
+    <AtlasMasthead label="Research / Field notes" art={project.status === "Ongoing" ? "worlds" : "islands"}>
         <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-3 mb-8">
           <a href="/" class="btn btn-outline">Home</a>
           <a href="/projects/" class="btn btn-outline">Projects</a>
@@ -37,11 +37,10 @@ const breadcrumbs = [
         <h1 class="text-3xl md:text-5xl font-semibold max-w-4xl mb-6">{project.title}</h1>
         <p class="text-lg max-w-3xl mb-4">{project.summary}</p>
         <p class="text-sm text-gray-600">By {profile.name} · Updated <time datetime={project.updated}>{project.updatedLabel}</time></p>
-      </div>
-    </header>
+    </AtlasMasthead>
 
-    <div class="container-custom py-8 md:py-12">
-      <article class="max-w-4xl surface p-6 sm:p-8 md:p-12">
+    <div class="container-custom py-10 md:py-16">
+      <article class="max-w-3xl mx-auto surface p-6 sm:p-8 md:p-12">
         <dl class="grid sm:grid-cols-2 gap-4 pb-8 border-b border-gray-200 mb-8">
           <div>
             <dt class="text-sm text-gray-600 mb-1">Programme</dt>

@@ -3,6 +3,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
+import '@fontsource/fraunces/400-italic.css';
 import '@fontsource/fraunces/600.css';
 import '@fontsource/fraunces/700.css';
 import '../styles/global.css';
@@ -131,11 +132,6 @@ const structuredDataJSON = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
   <body class="relative bg-background min-h-screen">
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <!-- A quiet geometric accent behind the opening of each page. -->
-    <div class="geometric-background" aria-hidden="true">
-      <img src="/geometric-bg-complete.svg" alt="" />
-    </div>
-
     <!-- Page content -->
     <div class="relative z-10 min-h-screen flex flex-col">
       <slot />

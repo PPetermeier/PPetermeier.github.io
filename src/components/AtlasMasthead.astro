@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import worlds from '../assets/atlas/worlds.webp';
+import islands from '../assets/atlas/islands.webp';
+interface Props { label: string; art?: 'worlds' | 'islands'; }
+const { label, art = 'worlds' } = Astro.props;
+---
+<header class="atlas-masthead">
+  <div class="container-custom masthead-inner">
+    <div class="masthead-copy">
+      <p class="eyebrow mb-5">{label}</p>
+      <slot />
+    </div>
+    <div class="masthead-art" data-art={art} aria-hidden="true">
+      <Image src={art === 'worlds' ? worlds : islands} alt="" widths={[320,640,960]} sizes="(min-width: 1024px) 32vw, (min-width: 640px) 40vw, 100vw" width={640} loading="eager" />
+      <span class="art-orbit"></span>
+    </div>
+  </div>
+</header>
+<style>
+  .atlas-masthead { border-bottom: 1px solid var(--color-gray-200); overflow: clip; }
+  .masthead-inner { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 3.5rem; }
+  .masthead-copy { position: relative; z-index: 1; padding-block: .75rem; }
+  .masthead-art { position: relative; align-self: stretch; min-height: 19rem; max-height: 36rem; margin-right: -5rem; }
+  .masthead-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; border-radius: 50% 50% 3px 3px; border: 1px solid var(--color-gray-200); }
+  .masthead-art[data-art="islands"] img { object-position: center 25%; }
+  .art-orbit { position: absolute; inset: 1rem -1rem -1rem 1rem; border: 1px solid var(--color-gold); border-radius: 50% 50% 3px 3px; pointer-events: none; }
+  @media (max-width: 1023px) {
+    .masthead-inner { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
+    .masthead-art { margin-right: -2rem; }
+  }
+  @media (max-width: 639px) {
+    .masthead-inner { grid-template-columns: 1fr; padding-block: 2rem; gap: 1.5rem; }
+    .masthead-art { height: 10rem; min-height: 0; margin-right: 0; }
+    .masthead-art img { border-radius: 45% 45% 2px 2px / 35% 35% 2px 2px; object-position: center 40%; }
+    .art-orbit { inset: .5rem; border-radius: 45% 45% 2px 2px / 35% 35% 2px 2px; border-color: #f3db9c99; }
+  }
+</style>

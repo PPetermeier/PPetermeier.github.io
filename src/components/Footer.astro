@@ -1,13 +1,43 @@
 ---
 import { profile } from '../data/profile';
+import { Icon } from 'astro-icon/components';
+import AtlasMark from './AtlasMark.astro';
 const currentYear = new Date().getFullYear();
 ---
-
-<footer class="mt-auto border-t border-gray-200">
-  <div class="container-custom py-6">
-    <div class="flex flex-col sm:flex-row justify-between gap-3 text-xs text-gray-600">
-      <p>© {currentYear} {profile.name} · MIT License · No tracking</p>
-      <p>Last updated <time datetime="2026-10-27">27 October 2026</time></p>
+<footer class="atlas-footer night-section">
+  <div class="container-custom">
+    <div class="footer-invitation">
+      <div>
+        <p class="eyebrow mb-4">The next chapter</p>
+        <h2>Let’s make something useful.</h2>
+        <p class="mt-4 max-w-xl">Software to build, a research question to explore, or an idea worth comparing notes on. I’d be happy to hear from you.</p>
+      </div>
+      <div class="footer-actions">
+        <a href="mailto:p.petermeier@posteo.de" class="btn btn-outline">Get in touch <Icon name="mdi:arrow-top-right" size={18} /></a>
+        <a href="/uploads/CV_for_Website.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer" download>Download CV <Icon name="mdi:file-download" size={18} /></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-signature"><AtlasMark class="footer-mark" /><p>© {currentYear} {profile.name}<br /><span>MIT License · No tracking</span></p></div>
+      <nav aria-label="Social profiles" class="footer-socials">
+        {profile.profiles.map(social => <a href={social.url} target={social.url.startsWith('http') ? '_blank' : undefined} rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.label}><Icon name={social.icon} size={20} /></a>)}
+      </nav>
+      <p class="footer-date">Last updated<br /><time datetime="2026-10-27">27 October 2026</time></p>
     </div>
   </div>
 </footer>
+<style>
+  .atlas-footer { margin-top: auto; border-top: 1px solid var(--color-gold); }
+  .footer-invitation { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-block: 4rem; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .footer-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .footer-bottom { border-top: 1px solid #d5be8c40; padding-block: 1.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-signature { display: flex; align-items: center; gap: 1rem; }
+  .footer-signature :global(.footer-mark) { width: 32px; height: 32px; color: var(--color-gold-light); }
+  .footer-signature p, .footer-date { font-size: .75rem; }
+  .footer-signature span { color: #afc2ca; }
+  .footer-socials { display: flex; gap: .5rem; }
+  .footer-socials a { color: var(--color-gold-light); padding: .7rem; }
+  .footer-socials a:hover { color: white; }
+  @media (max-width: 639px) { .footer-invitation { padding-block: 3rem; } .footer-bottom { align-items: flex-start; } .footer-date { width: 100%; } }
+</style>
