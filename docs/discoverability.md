@@ -6,6 +6,8 @@ The site serves complete static HTML. JavaScript enhances entrance animations; i
 
 - `src/data/profile.ts` supplies the visible identity and the shared Person metadata. Keep the role, location, current employment, aliases, and profile URLs accurate there.
 - `src/data/research.ts` supplies project titles, status, canonical paths, and descriptions. Update a project's modification date only when its page content materially changes.
+- `src/data/writings.ts` lists Substack writing, newest first. The homepage shows the two newest entries and the projects page lists all of them.
+- The footer date and each page's default `dateModified` come from the latest git commit at build time (`src/data/site.ts`).
 - Keep the project overview concise and use the dedicated pages for the question, contribution, approach, outputs, and limitations. SPAR remains an ongoing project without individual findings claimed.
 - Each page has a unique title, description, canonical URL, author, and page metadata. The homepage identifies the person; project pages describe the work and include breadcrumbs.
 - `public/robots.txt` allows crawling, including AI search, and advertises the generated sitemap. This retains the previous open policy; it does not introduce a training-crawler opt-out. Search and training preferences can be configured separately if desired.

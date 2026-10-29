@@ -7,6 +7,7 @@ import '@fontsource/fraunces/600.css';
 import '@fontsource/fraunces/700.css';
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { siteUpdated } from '../data/site';
 
 export interface Props {
   title: string;
@@ -23,7 +24,7 @@ const {
   description = profile.bio,
   image = '/media/og-image.png',
   pageType = 'WebPage',
-  dateModified,
+  dateModified = siteUpdated.datetime,
   about,
   breadcrumbs = [],
 } = Astro.props;

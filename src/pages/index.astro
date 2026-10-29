@@ -6,48 +6,56 @@ import Footer from '../components/Footer.astro';
 import ResearchSketch from '../components/ResearchSketch.astro';
 import { profile } from '../data/profile';
 import { sparProject, saigeProject } from '../data/research';
-import { jobEssay } from '../data/writings';
+import { writings } from '../data/writings';
 const title = `${profile.name} — ${profile.headline}`;
 const description = `${profile.name}. ${profile.bio}`;
+const currentWork = profile.work.find(({ date_end }) => !date_end);
+const substack = profile.profiles.find(({ url }) => url.includes('substack'));
 ---
 <BaseLayout title={title} description={description} pageType="ProfilePage">
   <Navigation />
   <main id="main-content" tabindex="-1">
-    <header class="notebook-intro container-custom">
+    <header class="home-masthead">
+      <div class="home-intro container-custom">
       <div class="intro-copy">
         <p class="eyebrow">{profile.headline}</p>
         <h1>{profile.name}</h1>
         <p class="intro-description">I’m a research software engineer and full stack developer in Berlin. I build software, work with data, and research AI’s economic implications.</p>
-        <div class="flex flex-wrap gap-3 mt-6">
+        <div class="flex flex-wrap gap-3 mt-7">
           <a href="/projects/" class="btn btn-filled">Research &amp; projects <Icon name="mdi:arrow-right" size={18} /></a>
           <a href="/skills/" class="btn btn-outline">Skills &amp; experience</a>
         </div>
-        <div class="profile-note">
-          <img src={profile.avatar} alt="Philipp Petermeier" width="88" height="88" fetchpriority="high" />
-          <p>{profile.location}<br /><span>I publish my writing as {profile.alternateName}.</span></p>
-        </div>
       </div>
-      <aside class="notebook-index" aria-labelledby="notes-heading">
-        <p class="eyebrow">Research notes</p>
-        <h2 id="notes-heading">Questions behind the work</h2>
-        <ul>
-          <li><p>How do technology costs and performance change over time?</p><a href={sparProject.path} class="btn btn-outline">SPAR research <Icon name="mdi:arrow-right" size={16} /></a></li>
-          <li><p>How do beliefs about AI affect economic and career decisions?</p><a href={saigeProject.path} class="btn btn-outline">Safe AI Germany project <Icon name="mdi:arrow-right" size={16} /></a></li>
-        </ul>
+      <aside class="glance" aria-labelledby="glance-heading">
+        <div class="glance-person">
+          <img src={profile.avatar} alt={profile.name} width="72" height="72" fetchpriority="high" />
+          <div>
+            <h2 id="glance-heading" class="eyebrow">At a glance</h2>
+            <p>{profile.name}<br /><span>{profile.location}</span></p>
+          </div>
+        </div>
+        <dl>
+          {currentWork && <div><dt>Currently</dt><dd>{currentWork.position}, {currentWork.company_name.split(',')[0]}</dd></div>}
+          <div><dt>Researching</dt><dd>Cost trajectories of AI-adjacent technologies ({sparProject.programme}, {sparProject.period})</dd></div>
+          <div><dt>Recently</dt><dd>Economic decisions under uncertainty about AI ({saigeProject.programme})</dd></div>
+          <div><dt>Writes as</dt><dd><a href={substack?.url ?? '#writing'} target="_blank" rel="noopener noreferrer">{profile.alternateName} on Substack</a></dd></div>
+        </dl>
       </aside>
+      </div>
     </header>
 
-    <section aria-labelledby="recent-research-heading" class="research-section container-custom">
-      <div class="research-heading">
-        <div>
-          <h2 id="recent-research-heading">Current &amp; recent research</h2>
-        </div>
-        <p>Current and recent research on AI’s economic implications—from decisions under uncertainty to the changing costs of technology.</p>
+    <section id="research" aria-labelledby="research-heading" class="home-section container-custom">
+      <div class="section-intro">
+        <p class="section-number">01 / Research</p>
+        <h2 id="research-heading">Current &amp; recent research</h2>
+        <p>Research on AI’s economic implications—from decisions under uncertainty to the changing costs of technology.</p>
+        <a href="/projects/#research" class="btn btn-outline">All research &amp; projects <Icon name="mdi:arrow-right" size={16} /></a>
       </div>
-      <div class="research-grid">
+      <div class="section-body research-list">
         <article class="research-entry">
           <div class="entry-top"><span class="status-label">{sparProject.status}</span><span>{sparProject.programme} · {sparProject.period}</span><Icon name="mdi:chart-line" size={24} /></div>
           <h3>{sparProject.title}</h3>
+          <p class="entry-question">How do technology costs and performance change over time?</p>
           <p>I’m participating in research on how technology costs and performance evolve, and what that means for AI’s development and diffusion.</p>
           <ResearchSketch kind="costs" />
           <div class="entry-links"><a href={sparProject.path} class="btn btn-outline">About the SPAR project <Icon name="mdi:arrow-right" size={18} /></a></div>
@@ -55,46 +63,45 @@ const description = `${profile.name}. ${profile.bio}`;
         <article class="research-entry">
           <div class="entry-top"><span class="status-label status-completed">{saigeProject.status}</span><span>{saigeProject.programme} · {saigeProject.period}</span><Icon name="mdi:source-branch" size={24} /></div>
           <h3>{saigeProject.title}</h3>
+          <p class="entry-question">How do beliefs about AI affect economic and career decisions?</p>
           <p>{saigeProject.summary}</p>
           <ResearchSketch kind="decisions" />
-          <div class="entry-links"><a href={saigeProject.path} class="btn btn-outline">About the project <Icon name="mdi:arrow-right" size={18} /></a><a href={saigeProject.report.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read project report</a></div>
+          <div class="entry-links"><a href={saigeProject.path} class="btn btn-outline">About the project <Icon name="mdi:arrow-right" size={18} /></a><a href={saigeProject.report.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read project report <Icon name="mdi:arrow-top-right" size={16} /></a></div>
         </article>
       </div>
     </section>
 
-    <section aria-labelledby="writing-heading" class="writing-section night-section">
-      <div class="container-custom writing-grid">
-        <div class="writing-introduction">
+    <section id="writing" aria-labelledby="writing-heading" class="night-section">
+      <div class="home-section container-custom">
+        <div class="section-intro">
+          <p class="section-number">02 / Writing</p>
           <h2 id="writing-heading">Writings</h2>
-          <p class="writing-intro">I write as Infornomics. Often, it’s a way of talking to myself—trying to understand things better by writing them down.</p>
+          <p>I write as {profile.alternateName}. Often, it’s a way of talking to myself—trying to understand things better by writing them down.</p>
           <a href="/projects/#writings" class="btn btn-outline">All writings &amp; publications <Icon name="mdi:arrow-right" size={16} /></a>
         </div>
-        <div class="writing-copy">
-          <article class="writing-entry">
-            <p class="writing-date">Project report · <time datetime={saigeProject.report.datetime}>{saigeProject.report.date}</time></p>
-            <h3>{saigeProject.report.title}</h3>
-            <p>Beliefs about AI’s future, practical career decisions, and the limits of a model.</p>
-            <a href={saigeProject.report.url} class="btn btn-outline" target="_blank" rel="noopener noreferrer">Read the report <Icon name="mdi:arrow-top-right" size={16} /></a>
-          </article>
-          <article class="writing-entry">
-            <p class="writing-date">Essay · <time datetime={jobEssay.datetime}>{jobEssay.date}</time></p>
-            <h3>{jobEssay.title}</h3>
-            <p>{jobEssay.summary}</p>
-            <a href={jobEssay.url} class="btn btn-outline" target="_blank" rel="noopener noreferrer">Read the essay <Icon name="mdi:arrow-top-right" size={16} /></a>
-          </article>
+        <div class="section-body">
+          {writings.slice(0, 2).map(writing => (
+            <article class="writing-entry">
+              <p class="writing-date">{writing.kind} · <time datetime={writing.datetime}>{writing.date}</time></p>
+              <h3>{writing.title}</h3>
+              <p>{writing.summary}</p>
+              <a href={writing.url} class="btn btn-outline" target="_blank" rel="noopener noreferrer">Read the {writing.kind.toLowerCase()} <Icon name="mdi:arrow-top-right" size={16} /></a>
+            </article>
+          ))}
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="about-heading" class="about-section container-custom">
-      <h2 id="about-heading">About</h2>
-      <div class="about-copy">
-        <div class="about-text">
-          <p>I’m fascinated by systems of all kinds: biological, social, technological. How they work, why they fail, how information flows through them, and how we might design better ones.</p>
-          <p>Professionally, that means building software and working with data, mostly around machine learning and complex system modeling. My interests also wander into philosophy and ethics, social theory, and the management of complexity.</p>
-          <p>This place collects what I’m building, researching, and trying to understand.</p>
-        </div>
-        <div class="flex flex-wrap gap-3 mt-7"><a href="/skills/" class="btn btn-outline">Skills &amp; experience</a><a href="/projects/#talks" class="btn btn-outline">Talks &amp; presentations</a></div>
+    <section id="about" aria-labelledby="about-heading" class="home-section container-custom">
+      <div class="section-intro">
+        <p class="section-number">03 / About</p>
+        <h2 id="about-heading">About</h2>
+        <div class="flex flex-wrap gap-3"><a href="/skills/" class="btn btn-outline">Skills &amp; experience</a><a href="/projects/#talks" class="btn btn-outline">Talks &amp; presentations</a></div>
+      </div>
+      <div class="section-body about-text">
+        <p>I’m fascinated by systems of all kinds: biological, social, technological. How they work, why they fail, how information flows through them, and how we might design better ones.</p>
+        <p>Professionally, that means building software and working with data, mostly around machine learning and complex system modeling. My interests also wander into philosophy and ethics, social theory, and the management of complexity.</p>
+        <p>This place collects what I’m building, researching, and trying to understand.</p>
       </div>
     </section>
   </main>
@@ -102,49 +109,55 @@ const description = `${profile.name}. ${profile.bio}`;
 </BaseLayout>
 
 <style>
-  .notebook-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 4rem; padding-block: 3.5rem; }
+  .home-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 4rem; padding-block: 3.5rem 4rem; }
   h1 { font-size: clamp(2.5rem, 4.6vw, 3.75rem); line-height: 1.12; margin-block: 1rem 1.4rem; }
   .intro-description { font-size: 1.125rem; max-width: 38rem; }
-  .profile-note { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; }
-  .profile-note img { width: 88px; height: 88px; object-fit: cover; object-position: top; border-radius: 3px; border: 1px solid var(--color-gray-200); }
-  .profile-note p { font-size: .8125rem; color: var(--color-gray-800); }
-  .profile-note span { color: var(--color-gray-600); }
-  .notebook-index { padding: 1.75rem; border: 1px solid var(--color-gray-200); border-top: 2px solid var(--color-gold); background: var(--color-surface); }
-  .notebook-index h2 { font-size: 1.5rem; line-height: 1.35; margin-top: .7rem; }
-  .notebook-index li { border-top: 1px solid var(--color-gray-200); margin-top: 1.25rem; padding-top: 1.25rem; }
-  .notebook-index li p { font-size: .9375rem; margin-bottom: .75rem; }
-  .research-section { padding-block: 1rem 4rem; }
-  .research-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 1.75rem; padding-top: 2.5rem; border-top: 1px solid var(--color-gray-200); }
+  .glance { padding: 1.75rem; border: 1px solid var(--color-gray-200); border-top: 2px solid var(--color-gold); background: var(--color-surface); }
+  .glance-person { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-gray-200); }
+  .glance-person img { width: 72px; height: 72px; object-fit: cover; object-position: top; border-radius: 3px; border: 1px solid var(--color-gray-200); }
+  .glance-person h2 { color: #805818; font-family: var(--font-sans); letter-spacing: .12em; }
+  .glance-person p { font-size: .9375rem; line-height: 1.5; margin-top: .35rem; color: var(--color-gray-900); }
+  .glance-person span { font-size: .8125rem; color: var(--color-gray-600); }
+  dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid var(--color-gray-100); }
+  dl div:last-child { border-bottom: 0; padding-bottom: 0; }
+  dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-gray-600); padding-top: .15rem; }
+  dd { font-size: .875rem; line-height: 1.6; color: var(--color-gray-800); }
+
+  /* Every homepage section shares one grammar: a numbered intro column beside its content. */
+  .home-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 4rem; padding-block: 4rem; }
+  .home-masthead { border-bottom: 1px solid var(--color-gray-200); }
+  .section-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  @media (min-width: 900px) { .section-intro { position: sticky; top: 8rem; align-self: start; } }
+  .section-number { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; }
+  .night-section .section-number { color: var(--color-gold-light); }
   section h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.2; }
-  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .research-entry { display: flex; flex-direction: column; min-width: 0; padding: 1.75rem; background: var(--color-surface); border: 1px solid var(--color-gray-200); }
+  .research-list { display: grid; gap: 2rem; }
+  .research-entry { display: flex; flex-direction: column; min-width: 0; padding: 1.75rem 2rem; background: var(--color-surface); border: 1px solid var(--color-gray-200); }
   .entry-top { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; color: var(--color-gray-600); font-size: .75rem; margin-bottom: 1.25rem; }
   .entry-top :global(svg) { margin-left: auto; color: #805818; }
-  .research-entry h3 { font-size: 1.5rem; margin-bottom: 1rem; line-height: 1.35; }
-  .entry-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; }
-  .writing-section { border-block: 1px solid var(--color-gold); }
-  .writing-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; padding-block: 3.5rem; }
-  .writing-intro { margin-block: 1.25rem 1.5rem; }
-  .writing-entry { border-top: 1px solid #c6ac7b55; padding-block: 1.5rem; }
+  .research-entry h3, .writing-entry h3 { font-size: 1.5rem; line-height: 1.35; }
+  .entry-question { font-family: var(--font-display); font-style: italic; color: #805818; margin-block: .6rem .9rem; }
+  .entry-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+  #writing { border-block: 1px solid var(--color-gold); }
+  .writing-entry { border-top: 1px solid #c6ac7b55; padding-block: 1.75rem; }
   .writing-entry:first-child { border-top: 0; padding-top: 0; }
   .writing-entry:last-child { padding-bottom: 0; }
-  .writing-entry .writing-date { color: var(--color-gold-light); font-size: .8125rem; }
-  .writing-entry h3 { font-size: 1.5rem; line-height: 1.35; margin-block: .7rem; }
+  .writing-date { color: var(--color-gold-light); font-size: .8125rem; }
+  .writing-entry h3 { margin-block: .7rem; }
   .writing-entry .btn { margin-top: 1rem; }
-  .about-section { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; padding-block: 3.5rem; }
+  .about-text { max-width: 44rem; }
   .about-text p + p { margin-top: 1.25rem; }
   @media (max-width: 1023px) {
-    .notebook-intro { gap: 2rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
-    .research-grid { gap: 1.25rem; }
-    .research-entry { padding: 1.25rem; }
-    .writing-grid, .about-section { gap: 2.5rem; }
+    .home-intro { gap: 2rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .home-section { gap: 2.5rem; }
+    .research-entry { padding: 1.5rem; }
+  }
+  @media (max-width: 899px) {
+    .home-section { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem; }
   }
   @media (max-width: 767px) {
-    .notebook-intro { grid-template-columns: 1fr; gap: 2rem; padding-block: 2rem; }
-    .notebook-index { padding: 1.25rem; }
-    .research-section { padding-bottom: 2.5rem; }
-    .research-heading, .research-grid, .writing-grid, .about-section { grid-template-columns: 1fr; }
-    .research-heading { gap: 1rem; padding-top: 1.5rem; }
-    .writing-grid, .about-section { padding-block: 2.5rem; gap: 2rem; }
+    .home-intro { grid-template-columns: 1fr; gap: 2rem; padding-block: 2rem 2.5rem; }
+    .glance, .research-entry { padding: 1.25rem; }
+    dl div { grid-template-columns: 1fr; gap: .15rem; }
   }
 </style>

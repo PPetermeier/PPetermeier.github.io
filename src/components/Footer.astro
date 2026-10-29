@@ -2,6 +2,7 @@
 import { profile } from '../data/profile';
 import { Icon } from 'astro-icon/components';
 import AtlasMark from './AtlasMark.astro';
+import { siteUpdated } from '../data/site';
 const currentYear = new Date().getFullYear();
 ---
 <footer class="atlas-footer night-section">
@@ -21,7 +22,7 @@ const currentYear = new Date().getFullYear();
       <nav aria-label="Social profiles" class="footer-socials">
         {profile.profiles.map(social => <a href={social.url} target={social.url.startsWith('http') ? '_blank' : undefined} rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={social.label}><Icon name={social.icon} size={20} /></a>)}
       </nav>
-      <p class="footer-date">Last updated<br /><time datetime="2026-10-27">27 October 2026</time></p>
+      <p class="footer-date">Last updated<br /><time datetime={siteUpdated.datetime}>{siteUpdated.label}</time></p>
     </div>
   </div>
 </footer>
