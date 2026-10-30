@@ -1,0 +1,132 @@
+---
+// A gold route through the page margin. It connects every element marked with
+// data-route-stop and is drawn in by scrolling. It is decorative and needs JavaScript.
+---
+<svg class="atlas-route" aria-hidden="true" data-atlas-route>
+  <path class="route-ahead" />
+  <path class="route-travelled" />
+  <g class="route-stops"></g>
+</svg>
+
+<style>
+  .atlas-route { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; overflow: visible; }
+  .route-ahead { fill: none; stroke: var(--color-gold); stroke-opacity: .45; stroke-width: 1.25; stroke-dasharray: 2 7; stroke-linecap: round; }
+  .route-travelled { fill: none; stroke: var(--color-gold); stroke-width: 1.5; stroke-linecap: round; }
+  .atlas-route :global(.route-branch) { stroke: var(--color-gold); stroke-width: 1; stroke-opacity: .6; }
+  .atlas-route :global(.route-stop) { fill: var(--color-background); stroke: var(--color-gold); stroke-width: 1.5; transition: fill .4s ease; }
+  .atlas-route :global(.route-stop.reached) { fill: var(--color-gold); }
+  .atlas-route :global(.route-origin) { fill: var(--color-gold); }
+  @media (max-width: 767px) { .atlas-route { display: none; } }
+</style>
+
+<script>
+  const SVG = 'http://www.w3.org/2000/svg';
+  const ORIGIN = 'M0 -9L2 -2L9 0L2 2L0 9L-2 2L-9 0L-2 -2Z';
+
+  const svg = document.querySelector<SVGSVGElement>('[data-atlas-route]');
+  const container = svg?.parentElement;
+  const ahead = svg?.querySelector<SVGPathElement>('.route-ahead');
+  const travelled = svg?.querySelector<SVGPathElement>('.route-travelled');
+  const stopsGroup = svg?.querySelector<SVGGElement>('.route-stops');
+
+  if (svg && container && ahead && travelled && stopsGroup) {
+    const drawAll = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let length = 0;
+    let samples: { y: number; at: number }[] = [];
+    let stops: { y: number; at: number; node: SVGElement }[] = [];
+
+    const layout = () => {
+      stopsGroup.replaceChildren();
+      const elements = [...document.querySelectorAll<HTMLElement>('[data-route-stop]')];
+      if (elements.length < 2 || getComputedStyle(svg).display === 'none') return;
+      const base = container.getBoundingClientRect();
+      const points = elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        return { left: rect.left - base.left, y: rect.top - base.top + Math.min(rect.height, 24) / 2 };
+      });
+
+      // Keep the route in the margin left of the content column, scaled to the space available.
+      const gutter = Math.min(...points.map(point => point.left));
+      const x = gutter * .55;
+      // An S-bend strays about 0.3 × swing from the axis, which keeps it inside the margin.
+      const swing = Math.min(90, gutter * .7);
+      let d = `M${x} ${points[0].y}`;
+      for (let i = 1; i < points.length; i++) {
+        const from = points[i - 1].y;
+        const span = points[i].y - from;
+        const bends = Math.max(1, Math.round(span / 420));
+        for (let bend = 0; bend < bends; bend++) {
+          const y0 = from + span * bend / bends;
+          const y1 = from + span * (bend + 1) / bends;
+          // Mirrored control points keep the joins between bends smooth.
+          d += ` C${x + swing} ${y0 + (y1 - y0) * .35} ${x - swing} ${y0 + (y1 - y0) * .65} ${x} ${y1}`;
+        }
+      }
+      ahead.setAttribute('d', d);
+      travelled.setAttribute('d', d);
+      length = travelled.getTotalLength();
+      travelled.style.strokeDasharray = `${length}`;
+
+      // The route descends monotonically, so sampled heights can be searched in order.
+      samples = [];
+      for (let at = 0; at <= length; at += 6) samples.push({ y: travelled.getPointAtLength(at).y, at });
+      samples.push({ y: points[points.length - 1].y, at: length });
+
+      stops = points.map((point, index) => {
+        if (index > 0) {
+          const branch = document.createElementNS(SVG, 'path');
+          branch.setAttribute('class', 'route-branch');
+          branch.setAttribute('d', `M${x + 6} ${point.y}H${point.left - 10}`);
+          stopsGroup.append(branch);
+        }
+        const node = document.createElementNS(SVG, index === 0 ? 'path' : 'circle');
+        if (index === 0) {
+          node.setAttribute('d', ORIGIN);
+          node.setAttribute('transform', `translate(${x} ${point.y})`);
+          node.setAttribute('class', 'route-origin');
+        } else {
+          node.setAttribute('cx', `${x}`);
+          node.setAttribute('cy', `${point.y}`);
+          node.setAttribute('r', index === points.length - 1 ? '6' : '4.5');
+          node.setAttribute('class', 'route-stop');
+        }
+        stopsGroup.append(node);
+        return { y: point.y, at: lengthAtY(point.y), node };
+      });
+      update();
+    };
+
+    const lengthAtY = (y: number) => {
+      let low = 0;
+      let high = samples.length - 1;
+      while (low < high) {
+        const mid = (low + high) >> 1;
+        if (samples[mid].y < y) low = mid + 1;
+        else high = mid;
+      }
+      return samples[low]?.at ?? 0;
+    };
+
+    const update = () => {
+      if (!length) return;
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const target = window.innerHeight * .6 - container.getBoundingClientRect().top;
+      const reached = drawAll || atBottom ? length : lengthAtY(target);
+      travelled.style.strokeDashoffset = `${length - reached}`;
+      stops.forEach(stop => stop.node.classList.toggle('reached', stop.at <= reached + 1));
+    };
+
+    const schedule = (task: () => void) => {
+      let scheduled = false;
+      return () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => { scheduled = false; task(); });
+      };
+    };
+
+    window.addEventListener('scroll', schedule(update), { passive: true });
+    new ResizeObserver(schedule(layout)).observe(container);
+    document.fonts?.ready.then(layout);
+  }
+</script>

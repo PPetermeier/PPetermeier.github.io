@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import ResearchSketch from '../components/ResearchSketch.astro';
+import AtlasRoute from '../components/AtlasRoute.astro';
 import { profile } from '../data/profile';
 import { sparProject, saigeProject } from '../data/research';
 import { writings } from '../data/writings';
@@ -18,7 +19,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
     <header class="home-masthead">
       <div class="home-intro container-custom">
       <div class="intro-copy">
-        <p class="eyebrow">{profile.headline}</p>
+        <p class="eyebrow" data-route-stop>{profile.headline}</p>
         <h1>{profile.name}</h1>
         <p class="intro-description">I’m a research software engineer and full stack developer in Berlin. I build software, work with data, and research AI’s economic implications.</p>
         <div class="flex flex-wrap gap-3 mt-7">
@@ -46,7 +47,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
 
     <section id="research" aria-labelledby="research-heading" class="home-section container-custom">
       <div class="section-intro">
-        <p class="section-number">01 / Research</p>
+        <p class="section-number" data-route-stop>01 / Research</p>
         <h2 id="research-heading">Current &amp; recent research</h2>
         <p>Research on AI’s economic implications—from decisions under uncertainty to the changing costs of technology.</p>
         <a href="/projects/#research" class="btn btn-outline">All research &amp; projects <Icon name="mdi:arrow-right" size={16} /></a>
@@ -74,7 +75,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
     <section id="writing" aria-labelledby="writing-heading" class="night-section">
       <div class="home-section container-custom">
         <div class="section-intro">
-          <p class="section-number">02 / Writing</p>
+          <p class="section-number" data-route-stop>02 / Writing</p>
           <h2 id="writing-heading">Writings</h2>
           <p>I write as {profile.alternateName}. Often, it’s a way of talking to myself—trying to understand things better by writing them down.</p>
           <a href="/projects/#writings" class="btn btn-outline">All writings &amp; publications <Icon name="mdi:arrow-right" size={16} /></a>
@@ -94,7 +95,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
 
     <section id="about" aria-labelledby="about-heading" class="home-section container-custom">
       <div class="section-intro">
-        <p class="section-number">03 / About</p>
+        <p class="section-number" data-route-stop>03 / About</p>
         <h2 id="about-heading">About</h2>
         <div class="flex flex-wrap gap-3"><a href="/skills/" class="btn btn-outline">Skills &amp; experience</a><a href="/projects/#talks" class="btn btn-outline">Talks &amp; presentations</a></div>
       </div>
@@ -106,6 +107,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
     </section>
   </main>
   <Footer />
+  <AtlasRoute />
 </BaseLayout>
 
 <style>
@@ -127,7 +129,6 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
   .home-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 4rem; padding-block: 4rem; }
   .home-masthead { border-bottom: 1px solid var(--color-gray-200); }
   .section-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-  @media (min-width: 900px) { .section-intro { position: sticky; top: 8rem; align-self: start; } }
   .section-number { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; }
   .night-section .section-number { color: var(--color-gold-light); }
   section h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.2; }
