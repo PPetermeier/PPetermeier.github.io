@@ -51,6 +51,10 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
         <h2 id="research-heading">Current &amp; recent research</h2>
         <p>Research on AI’s economic implications—from decisions under uncertainty to the changing costs of technology.</p>
         <a href="/projects/#research" class="btn btn-outline">All research &amp; projects <Icon name="mdi:arrow-right" size={16} /></a>
+        <aside class="margin-note" aria-label="Margin note on the research status">
+          <p class="margin-note-label">Margin note</p>
+          <p>{sparProject.programme} is ongoing, so its page describes the question and approach, not findings. The {saigeProject.programme} project is complete: it produced a tool, a report, and a talk.</p>
+        </aside>
       </div>
       <div class="section-body research-list">
         <article class="research-entry">
@@ -58,7 +62,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
           <h3>{sparProject.title}</h3>
           <p class="entry-question">How do technology costs and performance change over time?</p>
           <p>I’m participating in research on how technology costs and performance evolve, and what that means for AI’s development and diffusion.</p>
-          <ResearchSketch kind="costs" />
+          <ResearchSketch kind="costs" figure={1} />
           <div class="entry-links"><a href={sparProject.path} class="btn btn-outline">About the SPAR project <Icon name="mdi:arrow-right" size={18} /></a></div>
         </article>
         <article class="research-entry">
@@ -66,7 +70,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
           <h3>{saigeProject.title}</h3>
           <p class="entry-question">How do beliefs about AI affect economic and career decisions?</p>
           <p>{saigeProject.summary}</p>
-          <ResearchSketch kind="decisions" />
+          <ResearchSketch kind="decisions" figure={2} />
           <div class="entry-links"><a href={saigeProject.path} class="btn btn-outline">About the project <Icon name="mdi:arrow-right" size={18} /></a><a href={saigeProject.report.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read project report <Icon name="mdi:arrow-top-right" size={16} /></a></div>
         </article>
       </div>
@@ -129,6 +133,9 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
   .home-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 4rem; padding-block: 4rem; }
   .home-masthead { border-bottom: 1px solid var(--color-gray-200); }
   .section-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .margin-note { margin-top: 1.5rem; max-width: 19rem; padding: .25rem 0 .25rem 1rem; border-left: 1px solid var(--color-gold); }
+  .margin-note p { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: .9375rem; line-height: 1.6; color: var(--color-gray-700); }
+  .margin-note .margin-note-label { font-family: var(--font-sans); font-style: normal; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; margin-bottom: .35rem; }
   .section-number { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; }
   .night-section .section-number { color: var(--color-gold-light); }
   section h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.2; }
@@ -137,7 +144,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
   .entry-top { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; color: var(--color-gray-600); font-size: .75rem; margin-bottom: 1.25rem; }
   .entry-top :global(svg) { margin-left: auto; color: #805818; }
   .research-entry h3, .writing-entry h3 { font-size: 1.5rem; line-height: 1.35; }
-  .entry-question { font-family: var(--font-display); font-style: italic; color: #805818; margin-block: .6rem .9rem; }
+  .entry-question { font-family: var(--font-display); font-style: italic; font-weight: 400; color: #805818; margin-block: .6rem .9rem; }
   .entry-links { display: flex; flex-wrap: wrap; gap: .75rem; }
   #writing { border-block: 1px solid var(--color-gold); }
   .writing-entry { border-top: 1px solid #c6ac7b55; padding-block: 1.75rem; }

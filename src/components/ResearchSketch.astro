@@ -1,12 +1,12 @@
 ---
-interface Props { kind: 'costs' | 'decisions'; }
-const { kind } = Astro.props;
+interface Props { kind: 'costs' | 'decisions'; figure?: number; }
+const { kind, figure } = Astro.props;
 const steps = kind === 'costs'
   ? ['Historical prices & specifications', 'Cost & performance trends', 'Implications for AI']
   : ['Beliefs about AI & personal values', 'Compare options across possible futures', 'Career decisions'];
 ---
 <figure class="research-sketch">
-  <figcaption>{kind === 'costs' ? 'Project approach' : 'Decision framework'}</figcaption>
+  <figcaption>{figure && <span class="figure-number">Fig. {figure} — </span>}{kind === 'costs' ? 'Project approach' : 'Decision framework'}</figcaption>
   <ol>
     {steps.map((step, index) => <li><span>{step}</span>{index < steps.length - 1 && <span class="connector" aria-hidden="true">→</span>}</li>)}
   </ol>
@@ -14,6 +14,7 @@ const steps = kind === 'costs'
 <style>
   .research-sketch { margin-block: 1.5rem; padding-block: 1rem; border-block: 1px solid var(--color-gray-200); }
   figcaption { font-size: .75rem; color: var(--color-gray-600); margin-bottom: .85rem; }
+  .figure-number { font-family: var(--font-display); font-style: italic; font-weight: 400; color: #805818; }
   ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; list-style: none; padding: 0; }
   li { position: relative; display: flex; align-items: center; justify-content: center; padding: .75rem .4rem; border: 1px solid var(--color-gray-200); background: var(--color-background); font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--color-gray-800); }
   .connector { position: absolute; right: -1.1rem; top: 50%; transform: translateY(-50%); color: #805818; }
