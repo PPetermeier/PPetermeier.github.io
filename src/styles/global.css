@@ -82,6 +82,17 @@
     color: #805818; margin-bottom: 1rem;
   }
   .folio-content :is(p,li) { line-height: 1.8; }
+  /* Numbered sections pair an intro column with their content, like pages of a notebook. */
+  .notebook-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 4rem; padding-block: 4rem; }
+  .notebook-section h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.2; }
+  .section-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .section-number { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; }
+  .night-section .section-number { color: var(--color-gold-light); }
+  .margin-note { margin-top: 1.5rem; max-width: 19rem; padding: .25rem 0 .25rem 1rem; border-left: 1px solid var(--color-gold); }
+  .margin-note p { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: .9375rem; line-height: 1.6; color: var(--color-gray-700); }
+  .margin-note .margin-note-label { font-family: var(--font-sans); font-style: normal; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; margin-bottom: .35rem; }
+  @media (max-width: 1023px) { .notebook-section { gap: 2.5rem; } }
+  @media (max-width: 899px) { .notebook-section { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem; } }
   .skip-link {
     @apply fixed left-4 top-4 z-[100] bg-primary-700 text-white px-4 py-3;
     transform: translateY(-200%);

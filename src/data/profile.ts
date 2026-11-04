@@ -247,6 +247,18 @@ export const profile: Profile = {
 Thesis: "A Deep Reinforcement Learning Environment for the Limit Orderbook Intraday Electricity Market: Development and efficient Implementation" | Grade: 1,2 (92%)`,
       award: "Winner of Karl-Heinz Lust Innovation Award 2024 (Digital Economy / Industry 4.0 / AI)",
       tags: ["Data Science", "Reinforcement Learning", "Energy Systems", "Python", "Machine Learning", "Data Engineering", "HPC"]
+    },
+    {
+      area: "Philosophy and Social Sciences (studies without degree)",
+      institution: "Justus Liebig University Giessen",
+      company_url: "https://www.uni-giessen.de",
+      company_logo: "",
+      date_start: "2008-10-01",
+      date_end: "2018-09-30",
+      summary: `Philosophy with linguistics, focusing on philosophy of science, epistemology, and analytic philosophy of language. Later philosophy with political science and sociology, focusing on political theory and international relations, with coursework in economics.
+
+Teaching assistance, and leadership of the student representatives' group for the faculty of language, literature, and culture.`,
+      tags: ["Philosophy of Science", "Epistemology", "Philosophy of Language", "Political Theory", "International Relations", "Sociology"]
     }
   ],
   work: [ {

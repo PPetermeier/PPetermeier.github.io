@@ -5,7 +5,7 @@ const { label } = Astro.props;
 <header class="notebook-masthead">
   <div class="container-custom masthead-inner">
     <div class="masthead-copy">
-      <p class="eyebrow mb-5">{label}</p>
+      <p class="eyebrow mb-5" data-route-stop>{label}</p>
       <slot />
     </div>
     <svg class="margin-sketch" viewBox="0 0 180 240" fill="none" aria-hidden="true">

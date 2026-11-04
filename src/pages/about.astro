@@ -1,0 +1,158 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import AtlasMasthead from '../components/AtlasMasthead.astro';
+import AtlasRoute from '../components/AtlasRoute.astro';
+import { profile } from '../data/profile';
+import { sparProject, saigeProject } from '../data/research';
+
+const title = `About — ${profile.name}`;
+const description = `${profile.name} studied philosophy and the social sciences for ten years before training as a software engineer: the path, working positions, and how these fields meet in research on AI.`;
+const breadcrumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
+
+const year = (date: string) => new Date(date).getFullYear();
+const [thm, giessen] = profile.education;
+const [backwell, fraunhofer] = profile.work;
+
+const path = [
+  {
+    when: '2008',
+    where: 'Giessen',
+    title: 'A semester of medicine',
+    text: ['Germany’s central allocation of university places brought me to Giessen to study medicine. After one semester, I changed course.'],
+  },
+  {
+    when: `${year(giessen.date_start)}–${year(giessen.date_end)}`,
+    where: giessen.institution,
+    title: 'Philosophy and the social sciences',
+    text: [
+      'I studied philosophy alongside linguistics, focusing on philosophy of science, epistemology, and analytic philosophy of language. Later I exchanged linguistics for political science and sociology, with an interest in political theory and international relations, and took courses in economics.',
+      'I assisted in teaching and led the student representatives’ group for the faculty of language, literature, and culture. I left without a degree, but I still draw on these years in almost everything I do.',
+    ],
+  },
+  {
+    when: `${year(thm.date_start)}–${year(thm.date_end)}`,
+    where: thm.institution,
+    title: 'Business information systems',
+    text: ['A B.Sc. combining computer science with business and economics. My thesis built a deep reinforcement learning environment for the intraday electricity market and won the Karl-Heinz Lust Innovation Award 2024.'],
+  },
+  {
+    when: `${year(fraunhofer.date_start)}–${year(fraunhofer.date_end!)}`,
+    where: fraunhofer.company_name,
+    title: 'Research software for energy systems',
+    text: ['As an intern and working student, I developed the scientific Python package behind that environment and took on data modeling, ETL pipelines, database deployment, and HPC cluster orchestration.'],
+  },
+  {
+    when: `Since ${year(backwell.date_start)}`,
+    where: backwell.company_name,
+    title: 'Founding-team software engineer',
+    text: ['The first software engineer in the Berlin office: bringing machine learning research into production and building the engineering foundation from scratch.'],
+  },
+  {
+    when: '2026',
+    where: `${saigeProject.programme} · ${sparProject.programme}`,
+    title: 'Research on AI’s economic implications',
+    text: ['A project on economic decisions under deep uncertainty about AI, followed by research on the cost trajectories of AI-adjacent technologies.'],
+    links: [{ label: saigeProject.programme, path: saigeProject.path }, { label: sparProject.programme, path: sparProject.path }],
+  },
+];
+
+const positions = [
+  { topic: 'Science, knowledge & language', stance: 'A pragmatist, about all three.' },
+  { topic: 'Political theory', stance: 'Arendt and Machiavelli: some kind of republicanism.' },
+  { topic: 'Ethics', stance: 'Virtue ethics captures very good practical intuitions about how people act. Forced to pick a theory, I’d cite rule utilitarianism as the okay-ish position.' },
+  { topic: 'Ontology', stance: 'Probably some kind of Spinozist, though what follows from that is unclear to me.' },
+  { topic: 'Everyday sensemaking', stance: 'The Dao De Jing.' },
+];
+---
+<BaseLayout title={title} description={description} pageType="AboutPage" breadcrumbs={breadcrumbs}>
+  <Navigation />
+  <main id="main-content" tabindex="-1">
+    <AtlasMasthead label="About">
+      <h1 class="text-4xl md:text-6xl font-semibold mb-5">Philosophy first, then engineering</h1>
+      <p class="text-lg max-w-2xl">I spent my twenties studying philosophy and the social sciences, then trained as a software engineer. My work on AI’s economic and societal implications sits where the two meet.</p>
+    </AtlasMasthead>
+
+    <section id="path" aria-labelledby="path-heading" class="notebook-section container-custom">
+      <div class="section-intro">
+        <p class="section-number" data-route-stop>01 / Path</p>
+        <h2 id="path-heading">The path so far</h2>
+        <p>Ten years of philosophy and social science, six of business informatics, and since then engineering and research on AI.</p>
+        <aside class="margin-note" aria-label="Margin note on the degree name">
+          <p class="margin-note-label">Margin note</p>
+          <p>Business information systems is the usual English name for Wirtschaftsinformatik: computer science combined with business and economics.</p>
+        </aside>
+      </div>
+      <ol class="path-list">
+        {path.map(stage => (
+          <li>
+            <p class="path-when">{stage.when} · {stage.where}</p>
+            <h3>{stage.title}</h3>
+            {stage.text.map(paragraph => <p>{paragraph}</p>)}
+            {stage.links && (
+              <div class="flex flex-wrap gap-3 mt-4">
+                {stage.links.map(link => <a href={link.path} class="btn btn-outline">{link.label} project <Icon name="mdi:arrow-right" size={16} /></a>)}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="positions" aria-labelledby="positions-heading" class="night-section">
+      <div class="notebook-section container-custom">
+        <div class="section-intro">
+          <p class="section-number" data-route-stop>02 / Positions</p>
+          <h2 id="positions-heading">Where I stand</h2>
+          <p>Working positions rather than doctrines. I hold them loosely and change them when I learn something.</p>
+        </div>
+        <dl class="positions">
+          {positions.map(position => (
+            <div><dt>{position.topic}</dt><dd>{position.stance}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="threads" aria-labelledby="threads-heading" class="notebook-section container-custom">
+      <div class="section-intro">
+        <p class="section-number" data-route-stop>03 / Threads</p>
+        <h2 id="threads-heading">How the threads connect</h2>
+        <div class="flex flex-wrap gap-3">
+          <a href="/projects/" class="btn btn-outline">Research &amp; projects</a>
+          <a href="/skills/" class="btn btn-outline">Skills &amp; experience</a>
+        </div>
+      </div>
+      <div class="threads-text">
+        <p>Questions about advanced AI keep turning out to be old questions in new settings: what we can know about systems we cannot observe directly, what it means to align with values people disagree about, and how institutions keep power accountable when circumstances change. Philosophy of science, political theory, and ethics have long traditions for these questions. Economics adds incentives and decisions; engineering adds what is actually buildable.</p>
+        <p>I like working in that translation space: stating a problem so that philosophers, social scientists, and engineers can each work on it, and bringing those people into the same room.</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <AtlasRoute />
+</BaseLayout>
+
+<style>
+  .path-list { list-style: none; padding: 0; margin-left: .3rem; border-left: 1px solid var(--color-gray-200); }
+  .path-list li { position: relative; padding: 0 0 2.75rem 2rem; }
+  .path-list li:last-child { padding-bottom: 0; }
+  .path-list li::before { content: ''; position: absolute; left: -5px; top: .4rem; width: 9px; height: 9px; border-radius: 50%; background: var(--color-background); border: 1.5px solid var(--color-gold); }
+  .path-when { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: #805818; }
+  .path-list h3 { font-size: 1.375rem; line-height: 1.35; margin-block: .4rem .75rem; }
+  .path-list p + p { margin-top: .9rem; }
+  #positions { border-block: 1px solid var(--color-gold); }
+  .positions div { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; padding-block: 1.5rem; border-top: 1px solid #c6ac7b55; }
+  .positions div:first-child { border-top: 0; padding-top: 0; }
+  .positions div:last-child { padding-bottom: 0; }
+  .positions dt { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-gold-light); padding-top: .35rem; }
+  .positions dd { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.25rem; line-height: 1.55; color: var(--color-surface); }
+  .threads-text { max-width: 44rem; }
+  .threads-text p + p { margin-top: 1.25rem; }
+  @media (max-width: 639px) {
+    .positions div { grid-template-columns: 1fr; gap: .5rem; }
+    .path-list li { padding-left: 1.5rem; }
+  }
+</style>

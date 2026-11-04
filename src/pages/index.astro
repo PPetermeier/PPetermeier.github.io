@@ -39,13 +39,14 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
           {currentWork && <div><dt>Currently</dt><dd>{currentWork.position}, {currentWork.company_name.split(',')[0]}</dd></div>}
           <div><dt>Researching</dt><dd>Cost trajectories of AI-adjacent technologies ({sparProject.programme}, {sparProject.period})</dd></div>
           <div><dt>Recently</dt><dd>Economic decisions under uncertainty about AI ({saigeProject.programme})</dd></div>
+          <div><dt>Background</dt><dd>Philosophy &amp; social sciences, then business informatics (<a href="/about/">my path</a>)</dd></div>
           <div><dt>Writes as</dt><dd><a href={substack?.url ?? '#writing'} target="_blank" rel="noopener noreferrer">{profile.alternateName} on Substack</a></dd></div>
         </dl>
       </aside>
       </div>
     </header>
 
-    <section id="research" aria-labelledby="research-heading" class="home-section container-custom">
+    <section id="research" aria-labelledby="research-heading" class="notebook-section container-custom">
       <div class="section-intro">
         <p class="section-number" data-route-stop>01 / Research</p>
         <h2 id="research-heading">Current &amp; recent research</h2>
@@ -77,7 +78,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
     </section>
 
     <section id="writing" aria-labelledby="writing-heading" class="night-section">
-      <div class="home-section container-custom">
+      <div class="notebook-section container-custom">
         <div class="section-intro">
           <p class="section-number" data-route-stop>02 / Writing</p>
           <h2 id="writing-heading">Writings</h2>
@@ -97,11 +98,11 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
       </div>
     </section>
 
-    <section id="about" aria-labelledby="about-heading" class="home-section container-custom">
+    <section id="about" aria-labelledby="about-heading" class="notebook-section container-custom">
       <div class="section-intro">
         <p class="section-number" data-route-stop>03 / About</p>
         <h2 id="about-heading">About</h2>
-        <div class="flex flex-wrap gap-3"><a href="/skills/" class="btn btn-outline">Skills &amp; experience</a><a href="/projects/#talks" class="btn btn-outline">Talks &amp; presentations</a></div>
+        <div class="flex flex-wrap gap-3"><a href="/about/" class="btn btn-filled">More about my path <Icon name="mdi:arrow-right" size={16} /></a><a href="/skills/" class="btn btn-outline">Skills &amp; experience</a><a href="/projects/#talks" class="btn btn-outline">Talks &amp; presentations</a></div>
       </div>
       <div class="section-body about-text">
         <p>I’m fascinated by systems of all kinds: biological, social, technological. How they work, why they fail, how information flows through them, and how we might design better ones.</p>
@@ -129,16 +130,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
   dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-gray-600); padding-top: .15rem; }
   dd { font-size: .875rem; line-height: 1.6; color: var(--color-gray-800); }
 
-  /* Every homepage section shares one grammar: a numbered intro column beside its content. */
-  .home-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 4rem; padding-block: 4rem; }
   .home-masthead { border-bottom: 1px solid var(--color-gray-200); }
-  .section-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-  .margin-note { margin-top: 1.5rem; max-width: 19rem; padding: .25rem 0 .25rem 1rem; border-left: 1px solid var(--color-gold); }
-  .margin-note p { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: .9375rem; line-height: 1.6; color: var(--color-gray-700); }
-  .margin-note .margin-note-label { font-family: var(--font-sans); font-style: normal; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; margin-bottom: .35rem; }
-  .section-number { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #805818; }
-  .night-section .section-number { color: var(--color-gold-light); }
-  section h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.2; }
   .research-list { display: grid; gap: 2rem; }
   .research-entry { display: flex; flex-direction: column; min-width: 0; padding: 1.75rem 2rem; background: var(--color-surface); border: 1px solid var(--color-gray-200); }
   .entry-top { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; color: var(--color-gray-600); font-size: .75rem; margin-bottom: 1.25rem; }
@@ -157,11 +149,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
   .about-text p + p { margin-top: 1.25rem; }
   @media (max-width: 1023px) {
     .home-intro { gap: 2rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-    .home-section { gap: 2.5rem; }
     .research-entry { padding: 1.5rem; }
-  }
-  @media (max-width: 899px) {
-    .home-section { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem; }
   }
   @media (max-width: 767px) {
     .home-intro { grid-template-columns: 1fr; gap: 2rem; padding-block: 2rem 2.5rem; }
