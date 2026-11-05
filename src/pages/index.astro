@@ -39,7 +39,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
           {currentWork && <div><dt>Currently</dt><dd>{currentWork.position}, {currentWork.company_name.split(',')[0]}</dd></div>}
           <div><dt>Researching</dt><dd>Cost trajectories of AI-adjacent technologies ({sparProject.programme}, {sparProject.period})</dd></div>
           <div><dt>Recently</dt><dd>Economic decisions under uncertainty about AI ({saigeProject.programme})</dd></div>
-          <div><dt>Background</dt><dd>Philosophy &amp; social sciences, then business informatics (<a href="/about/">my path</a>)</dd></div>
+          <div><dt>Background</dt><dd>Philosophy &amp; social sciences, then business informatics (<a href="/about/">more</a>)</dd></div>
           <div><dt>Writes as</dt><dd><a href={substack?.url ?? '#writing'} target="_blank" rel="noopener noreferrer">{profile.alternateName} on Substack</a></dd></div>
         </dl>
       </aside>
@@ -50,12 +50,8 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
       <div class="section-intro">
         <p class="section-number" data-route-stop>01 / Research</p>
         <h2 id="research-heading">Current &amp; recent research</h2>
-        <p>Research on AI’s economic implications—from decisions under uncertainty to the changing costs of technology.</p>
+        <p>Research on AI’s economic implications. The connective tissue for me is information exchange and synthesis.</p>
         <a href="/projects/#research" class="btn btn-outline">All research &amp; projects <Icon name="mdi:arrow-right" size={16} /></a>
-        <aside class="margin-note" aria-label="Margin note on the research status">
-          <p class="margin-note-label">Margin note</p>
-          <p>{sparProject.programme} is ongoing, so its page describes the question and approach, not findings. The {saigeProject.programme} project is complete: it produced a tool, a report, and a talk.</p>
-        </aside>
       </div>
       <div class="section-body research-list">
         <article class="research-entry">
@@ -82,7 +78,7 @@ const substack = profile.profiles.find(({ url }) => url.includes('substack'));
         <div class="section-intro">
           <p class="section-number" data-route-stop>02 / Writing</p>
           <h2 id="writing-heading">Writings</h2>
-          <p>I write as {profile.alternateName}. Often, it’s a way of talking to myself—trying to understand things better by writing them down.</p>
+          <p>I write as {profile.alternateName}. I find that forcing me to explicate myself is tremendously helpful for my own cognition.</p>
           <a href="/projects/#writings" class="btn btn-outline">All writings &amp; publications <Icon name="mdi:arrow-right" size={16} /></a>
         </div>
         <div class="section-body">

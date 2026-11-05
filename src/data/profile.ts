@@ -81,7 +81,6 @@ export const profile: Profile = {
     "Fundamentals and practice of programming",
     "Evolutionary Algorithms",
     "Graphs and Networks",
-    "TinyML and Edge Computing",
     "Multi Agent Systems",
     "Human-AI Collaboration",
     "AI policy, safety and ethics",
@@ -133,7 +132,7 @@ export const profile: Profile = {
         {
           name: "Jupyter Notebooks",
           description: "",
-          percent: 90,
+          percent: 100,
           icon: "simple-icons:jupyter"
         },
         {
@@ -145,7 +144,7 @@ export const profile: Profile = {
         {
           name: "shiny & plotly",
           description: "",
-          percent: 90,
+          percent: 100,
           icon: "simple-icons:r"
         },
         
@@ -175,7 +174,7 @@ export const profile: Profile = {
         },        {
           name: "scikit-learn",
           description: "",
-          percent: 90,
+          percent: 100,
           icon: "simple-icons:scikitlearn"
         }
       ]
@@ -204,7 +203,7 @@ export const profile: Profile = {
         {
           name: "Git & CI/CD",
           description: "",
-          percent: 90,
+          percent: 100,
           icon: "simple-icons:git"
         },
                 {
@@ -216,7 +215,7 @@ export const profile: Profile = {
         {
           name: "MongoDB",
           description: "",
-          percent: 80,
+          percent: 100,
           icon: "simple-icons:mongodb"
         },
         {
@@ -244,7 +243,7 @@ export const profile: Profile = {
       date_end: "2024-03-31",
       summary: `Final Grade: 2.2 (78%) | 210 CP (7 Semesters)
 
-Thesis: "A Deep Reinforcement Learning Environment for the Limit Orderbook Intraday Electricity Market: Development and efficient Implementation" | Grade: 1,2 (92%)`,
+      Thesis: "A Deep Reinforcement Learning Environment for the Limit Orderbook Intraday Electricity Market: Development and efficient Implementation" | Grade: 1,2 (92%)`,
       award: "Winner of Karl-Heinz Lust Innovation Award 2024 (Digital Economy / Industry 4.0 / AI)",
       tags: ["Data Science", "Reinforcement Learning", "Energy Systems", "Python", "Machine Learning", "Data Engineering", "HPC"]
     },
@@ -267,6 +266,7 @@ Teaching assistance, and leadership of the student representatives' group for th
       company_url: "https://backwelltechcorp.com",
       company_logo: "",
       date_start: "2025-02-05",
+      date_end: "2026-03-15",
       summary: `First software engineer in Berlin office, working directly with ML specialists to bring research into production. Built the engineering foundation from scratch and took on broad infrastructure and operations responsibilities as the company grew.
 
 - Established development standards where none existed: version control workflows, deployment pipelines, tech stacks, and cloud infrastructure
